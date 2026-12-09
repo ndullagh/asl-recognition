@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASL Letter Recognition</title>
+  </head>
+  <body>
+    <style>
+      #webcam {
+        display: none;
+      }
+
+      #viewer {
+        width: min(100%, 640px);
+        aspect-ratio: 4 / 3;
+      }
+
+      #scene {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+    <main>
+      <h1>ASL Letter Recognition</h1>
+
+      <div class="controls">
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="cnn">CNN</option>
+          <option value="knn">MediaPipe + K-NN</option>
+        </select>
+
+        <button id="start">Start camera</button>
+        <button id="stop" disabled>Stop camera</button>
+      </div>
+
+      <p id="status">Camera is off.</p>
+      <p>Prediction: <strong id="prediction">—</strong></p>
+      <p>Request time: <span id="latency">—</span></p>
+
+      <section id="viewer">
+        <canvas id="scene"></canvas>
+      </section>
+
+      <!-- Source video for Three.js and frame capture. -->
+      <video id="webcam" autoplay playsinline muted></video>
+
+      <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@latest/build/three.module.js"
+          }
+        }
+      </script>
+      <script type="module" src="./main.js"></script>
+    </main>
+  </body>
+</html>
