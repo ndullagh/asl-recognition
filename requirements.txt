@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+opencv-contrib-python
+joblib
+mediapipe
+numpy
+torch
+torchvision
+Pillow
+scikit-learn
